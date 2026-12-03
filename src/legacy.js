@@ -96,9 +96,9 @@ export function initializePortfolio() {
 
     if (heroImg) {
       if (palette === 'emerald') {
-        heroImg.src = 'assets/hero-emerald.jpg';
+        heroImg.src = '/assets/hero-emerald.jpg';
       } else {
-        heroImg.src = 'assets/hero-3d.jpg';
+        heroImg.src = '/assets/hero-3d.jpg';
       }
     }
 
@@ -224,7 +224,7 @@ export function initializePortfolio() {
       title: "Aura Luxury Villas & Estates",
       category: "Luxury Villa Reservations",
       status: "Live Demo",
-      image: "assets/villas-project.jpg",
+      image: "/assets/villas-project.jpg",
       description: "A luxury villa reservation and content-management application built with Node.js, Express, EJS, and MySQL, with a resilient mock database option.",
       repo: "https://github.com/maheshbobade714-sy/villas",
       demo: "https://villas-murex.vercel.app",
@@ -240,7 +240,7 @@ export function initializePortfolio() {
       title: "The Brown Mug Cafe",
       category: "Cafe & Hospitality",
       status: "Live Demo",
-      image: "assets/brown-mug-cafe-project.jpg",
+      image: "/assets/brown-mug-cafe-project.jpg",
       description: "A full-stack coffeehouse web application built with React, Vite, Node.js, Express, and MongoDB featuring menu browsing, cart and checkout, table reservations, staff order management, and an owner dashboard.",
       repo: "https://github.com/maheshbobade714-sy/The-Brown-mug-cafe",
       demo: "https://thebrownmugcafe.vercel.app",
@@ -256,7 +256,7 @@ export function initializePortfolio() {
       title: "EventSphere — Event Management System",
       category: "Event Management & Booking",
       status: "Live Demo",
-      image: "assets/eventsphere-project.jpg",
+      image: "/assets/eventsphere-project.jpg",
       description: "A full-stack event management and ticket reservation platform built with React, Vite, Tailwind CSS, Spring Boot 3 (Java 21), Spring Security JWT authentication, and MongoDB.",
       repo: "https://github.com/abhijitmungase608-bit/event-management-project",
       demo: "https://event-management-project-eta.vercel.app",

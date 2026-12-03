@@ -212,7 +212,7 @@ export default function App() {
               <div className="orbit-ring-outer" />
               <div className="orbit-ring-inner" />
               <div className="hero-image-card">
-                <img id="heroImg" src="assets/hero-emerald.jpg" alt="Developer Ecosystem Hologram - Mahesh Bobade Full Stack Architecture" width={520} height={390} loading="eager" />
+                <img id="heroImg" src="/assets/hero-emerald.jpg" alt="Developer Ecosystem Hologram - Mahesh Bobade Full Stack Architecture" width={520} height={390} loading="eager" />
               </div>
               <div className="floating-tech-badge">
                 <div className="badge-icon-box">⚡</div>
@@ -399,7 +399,7 @@ export default function App() {
               {/* Project 1: Villas */}
               <article className="project-card" data-category="web-app">
                 <div className="project-thumb-box">
-                  <img src="assets/villas-project.jpg" alt="Villas Luxury Real Estate Platform Preview" loading="lazy" />
+                  <img src="/assets/villas-project.jpg" alt="Villas Luxury Real Estate Platform Preview" loading="lazy" />
                   <div className="project-thumb-overlay" />
                   <div className="project-badge-live">
                     <span className="pulse-dot" />
@@ -437,7 +437,7 @@ export default function App() {
               {/* Project 2: The Brown Mug Cafe */}
               <article className="project-card" data-category="web-app">
                 <div className="project-thumb-box">
-                  <img src="assets/brown-mug-cafe-project.jpg" alt="The Brown Mug Cafe Web Application Preview" loading="lazy" />
+                  <img src="/assets/brown-mug-cafe-project.jpg" alt="The Brown Mug Cafe Web Application Preview" loading="lazy" />
                   <div className="project-thumb-overlay" />
                   <div className="project-badge-live">
                     <span className="pulse-dot" />
@@ -481,7 +481,7 @@ export default function App() {
               {/* Project 3: EventSphere - Event Management Project */}
               <article className="project-card" data-category="web-app">
                 <div className="project-thumb-box">
-                  <img src="assets/eventsphere-project.jpg" alt="EventSphere Event Management and Booking System Preview" loading="lazy" />
+                  <img src="/assets/eventsphere-project.jpg" alt="EventSphere Event Management and Booking System Preview" loading="lazy" />
                   <div className="project-thumb-overlay" />
                   <div className="project-badge-live">
                     <span className="pulse-dot" />
@@ -641,7 +641,7 @@ export default function App() {
             {/* About Columns Grid */}
             <div className="about-columns-grid">
               <div className="about-portrait-card">
-                <img src="assets/mahesh-portrait.jpg" alt="Mahesh Bobade Software Developer" loading="lazy" />
+                <img src="/assets/mahesh-portrait.jpg" alt="Mahesh Bobade Software Developer" loading="lazy" />
                 <div className="about-portrait-overlay">
                   <h3 className="portrait-name">Mahesh Bobade</h3>
                   <p className="portrait-role">Full-Stack Software Developer</p>
@@ -997,7 +997,7 @@ export default function App() {
             </svg>
           </button>
           <div className="modal-image-banner">
-            <img id="modalImg" src="assets/villas-project.jpg" alt="Project Visual Preview" />
+            <img id="modalImg" src="/assets/villas-project.jpg" alt="Project Visual Preview" />
           </div>
           <div className="modal-content-area">
             <div className="modal-badge-row">
