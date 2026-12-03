@@ -1,0 +1,32 @@
+{
+  "name": "mahesh-bobade-portfolio",
+  "version": "1.0.0",
+  "description": "React portfolio for Mahesh Bobade featuring responsive project showcases and inquiry options",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently -k \"node server.js\" \"vite --host 0.0.0.0\"",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "portfolio",
+    "mahesh-bobade",
+    "full-stack-developer",
+    "villas",
+    "web-developer"
+  ],
+  "author": "Mahesh Bobade",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^18.0.8",
+    "nodemailer": "^10.1.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.6",
+    "vite": "^8.3.4"
+  }
+}
