@@ -423,10 +423,16 @@ export default function App() {
                     <span className="tech-tag">Express Session</span>
                   </div>
                   <div className="project-card-footer">
-                    <a className="project-demo-btn" href="https://github.com/maheshbobade714-sy/villas" target="_blank" rel="noopener noreferrer">
-                      <span>GitHub Repository</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-                    </a>
+                    <div className="project-footer-btns">
+                      <a className="project-demo-btn" href="https://github.com/maheshbobade714-sy/villas" target="_blank" rel="noopener noreferrer">
+                        <span>GitHub Repository</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                      </a>
+                      <a className="project-live-btn" href="https://villas-murex.vercel.app" target="_blank" rel="noopener noreferrer">
+                        <span>Live Demo</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                      </a>
+                    </div>
                     <a href="/contact" className="project-cta-link open-modal-btn" data-project="villas">
                       <span>Project Details</span>
                       <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
