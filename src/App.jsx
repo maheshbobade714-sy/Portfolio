@@ -27,7 +27,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    initializePortfolio();
+    const cleanup = initializePortfolio();
     const details = pageDetails[page] || pageDetails['/'];
     document.title = details.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', details.description);
@@ -37,6 +37,7 @@ export default function App() {
         document.getElementById(hashTarget)?.scrollIntoView();
       });
     }
+    return cleanup;
   }, []);
 
   return (
@@ -89,7 +90,7 @@ export default function App() {
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
               </svg>
               {/* Sun Icon (for Light) */}
-              <svg id="sunIcon" style={{display: 'none'}} xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <svg id="sunIcon" style={{ display: 'none' }} xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <circle cx={12} cy={12} r={4} />
                 <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
               </svg>
@@ -126,9 +127,9 @@ export default function App() {
           <li><a href="/services#process" className="mobile-link">Process</a></li>
           <li><a href="/services#faq" className="mobile-link">FAQ</a></li>
         </ul>
-        <div style={{marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--border-subtle)'}}>
-          <div style={{fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-secondary)', marginBottom: 10}}>Select Color Theme</div>
-          <div className="palette-swatches-grid" style={{display: 'flex', gap: 10}}>
+        <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--border-subtle)' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-secondary)', marginBottom: 10 }}>Select Color Theme</div>
+          <div className="palette-swatches-grid" style={{ display: 'flex', gap: 10 }}>
             <button className="swatch-btn swatch-emerald active" data-palette="emerald" title="Midnight Blue (Dark) / Emerald (Light)" />
             <button className="swatch-btn swatch-sunset" data-palette="sunset" title="Sunset Gold & Amber" />
             <button className="swatch-btn swatch-violet" data-palette="violet" title="Electric Violet & Fuchsia" />
@@ -136,8 +137,8 @@ export default function App() {
             <button className="swatch-btn swatch-crimson" data-palette="crimson" title="Cyber Crimson Red" />
           </div>
         </div>
-        <div style={{marginTop: 'auto', paddingTop: 24}}>
-          <a href="/contact" className="btn btn-primary w-full mobile-link" style={{width: '100%'}}>Get in Touch</a>
+        <div style={{ marginTop: 'auto', paddingTop: 24 }}>
+          <a href="/contact" className="btn btn-primary w-full mobile-link" style={{ width: '100%' }}>Get in Touch</a>
         </div>
       </aside>
       <main className={page === '/' ? undefined : 'inner-page'}>
@@ -171,7 +172,7 @@ export default function App() {
                   </svg>
                 </a>
                 <a href="/contact" className="btn btn-secondary">
-                  <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{color: 'var(--accent-cyan)'}}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--accent-cyan)' }}>
                     <rect width={20} height={16} x={2} y={4} rx={2} /><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
                   </svg>
                   <span>Let's Connect</span>
@@ -379,7 +380,7 @@ export default function App() {
           </div>
         </section>
         {/* Featured Projects Section */}
-        <section className="section-padding" id="projects" hidden={page !== '/' && page !== '/projects'} style={{background: 'var(--bg-secondary)'}}>
+        <section className="section-padding" id="projects" hidden={page !== '/' && page !== '/projects'} style={{ background: 'var(--bg-secondary)' }}>
           <div className="container">
             <div className="section-header">
               <span className="section-tag">
@@ -615,7 +616,7 @@ export default function App() {
           </div>
         </section>
         {/* Why Work With Me / About Section */}
-        <section className="section-padding" id="about" hidden={page !== '/about'} style={{background: 'var(--bg-secondary)'}}>
+        <section className="section-padding" id="about" hidden={page !== '/about'} style={{ background: 'var(--bg-secondary)' }}>
           <div className="container">
             <div className="section-header">
               <span className="section-tag">
@@ -713,33 +714,33 @@ export default function App() {
               <div className="tech-column-card">
                 <h3 className="tech-column-title">Backend</h3>
                 <ul className="tech-items-list">
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-cyan)'}} />Node.js Runtime</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-cyan)'}} />Express.js Framework</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-cyan)'}} />RESTful API Design</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-cyan)'}} />JSON &amp; JWT Authentication</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-cyan)'}} />Server-Side Routing</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-cyan)' }} />Node.js Runtime</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-cyan)' }} />Express.js Framework</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-cyan)' }} />RESTful API Design</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-cyan)' }} />JSON &amp; JWT Authentication</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-cyan)' }} />Server-Side Routing</li>
                 </ul>
               </div>
               {/* Column 3: Databases */}
               <div className="tech-column-card">
                 <h3 className="tech-column-title">Databases</h3>
                 <ul className="tech-items-list">
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-emerald)'}} />MongoDB (NoSQL)</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-emerald)'}} />PostgreSQL (SQL)</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-emerald)'}} />MySQL / Relational DBs</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-emerald)'}} />Mongoose &amp; ORMs</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-emerald)'}} />Data Modeling &amp; Queries</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-emerald)' }} />MongoDB (NoSQL)</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-emerald)' }} />PostgreSQL (SQL)</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-emerald)' }} />MySQL / Relational DBs</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-emerald)' }} />Mongoose &amp; ORMs</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-emerald)' }} />Data Modeling &amp; Queries</li>
                 </ul>
               </div>
               {/* Column 4: Tools & Cloud */}
               <div className="tech-column-card">
                 <h3 className="tech-column-title">Tools &amp; Cloud</h3>
                 <ul className="tech-items-list">
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-amber)'}} />Git &amp; GitHub Versioning</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-amber)'}} />Vercel &amp; Render Cloud</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-amber)'}} />Postman API Testing</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-amber)'}} />VS Code Studio</li>
-                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{background: 'var(--accent-amber)'}} />Chrome DevTools / Lighthouse</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-amber)' }} />Git &amp; GitHub Versioning</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-amber)' }} />Vercel &amp; Render Cloud</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-amber)' }} />Postman API Testing</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-amber)' }} />VS Code Studio</li>
+                  <li className="tech-list-item"><span className="tech-bullet-dot" style={{ background: 'var(--accent-amber)' }} />Chrome DevTools / Lighthouse</li>
                 </ul>
               </div>
             </div>
@@ -750,7 +751,7 @@ export default function App() {
           <div className="container">
             <div className="section-header">
               <span className="section-tag">
-                <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx={12} cy={12} r={10} /><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1={12} x2="12.01" y1={17} y2={17} /></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx={12} cy={12} r={10} /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1={12} x2="12.01" y1={17} y2={17} /></svg>
                 Got Questions?
               </span>
               <h2 className="section-title">Frequently Asked</h2>
@@ -811,13 +812,13 @@ export default function App() {
           </div>
         </section>
         {/* Contact Section ("Let's Build Something Great Together") */}
-        <section className="section-padding" id="contact" hidden={page !== '/contact'} style={{background: 'var(--bg-secondary)'}}>
+        <section className="section-padding" id="contact" hidden={page !== '/contact'} style={{ background: 'var(--bg-secondary)' }}>
           <div className="container">
             <div className="contact-grid">
               {/* Left Column */}
               <div className="contact-info-card">
                 <div>
-                  <span className="section-tag" style={{marginBottom: 20}}>
+                  <span className="section-tag" style={{ marginBottom: 20 }}>
                     <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
                     Get in Touch
                   </span>
@@ -835,7 +836,7 @@ export default function App() {
                     <div>
                       <div className="channel-label">WhatsApp Instant Chat</div>
                       <div className="channel-val">
-                        <a href="https://wa.me/917972540923?text=Hi%20Mahesh%2C%20I%20checked%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project!" target="_blank" rel="noopener noreferrer" style={{color: '#25d366'}}>+91 79725 40923 (Click to Chat)</a>
+                        <a href="https://wa.me/917972540923?text=Hi%20Mahesh%2C%20I%20checked%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project!" target="_blank" rel="noopener noreferrer" style={{ color: '#25d366' }}>+91 79725 40923 (Click to Chat)</a>
                       </div>
                     </div>
                   </div>
@@ -868,7 +869,7 @@ export default function App() {
                     </div>
                     <div>
                       <div className="channel-label">Availability Status</div>
-                      <div className="channel-val" style={{color: '#34d399'}}>Available for freelance &amp; full-time contracts</div>
+                      <div className="channel-val" style={{ color: '#34d399' }}>Available for freelance &amp; full-time contracts</div>
                     </div>
                   </div>
                 </div>
@@ -911,14 +912,14 @@ export default function App() {
                     <label htmlFor="userMessage" className="field-label">Project Details / Message *</label>
                     <textarea id="userMessage" name="message" className="field-textarea" placeholder="Describe your vision, timeline, or features you'd like to build..." required defaultValue={""} />
                   </div>
-                  <button type="submit" className="btn btn-primary" id="submitFormBtn" style={{width: '100%'}}>
+                  <button type="submit" className="btn btn-primary" id="submitFormBtn" style={{ width: '100%' }}>
                     <span id="btnText">Send Inquiry on WhatsApp</span>
                     <svg id="btnIcon" xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
                       <path d="m21.854 2.147-10.94 10.939" />
                     </svg>
                   </button>
-                  <button type="button" className="btn btn-secondary" id="emailInquiryBtn" style={{width: '100%', marginTop: 12}}>
+                  <button type="button" className="btn btn-secondary" id="emailInquiryBtn" style={{ width: '100%', marginTop: 12 }}>
                     Send Inquiry by Email
                   </button>
                 </form>
@@ -932,7 +933,7 @@ export default function App() {
         <div className="container">
           <div className="footer-top-grid">
             <div>
-              <div className="brand-logo" style={{marginBottom: 12}}>
+              <div className="brand-logo" style={{ marginBottom: 12 }}>
                 <span className="dot" />
                 <span>Mahesh Bobade</span>
               </div>
@@ -972,11 +973,11 @@ export default function App() {
             </div>
             <div>
               <h4 className="footer-nav-title">Direct Connect</h4>
-              <p style={{fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: 14}}>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: 14 }}>
                 Need a reliable software engineer for your next web platform?
               </p>
-              <a href="https://wa.me/917972540923" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
-                <span style={{width: 8, height: 8, borderRadius: '50%', background: '#25d366'}} />
+              <a href="https://wa.me/917972540923" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#25d366' }} />
                 <span>WhatsApp: +91 79725 40923</span>
               </a>
             </div>
@@ -1044,11 +1045,11 @@ export default function App() {
       </div>
       {/* Toast Notification */}
       <div className="toast-notice" id="toastNotice">
-        <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{color: 'var(--accent-cyan)'}}><polyline points="20 6 9 17 4 12" /></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--accent-cyan)' }}><polyline points="20 6 9 17 4 12" /></svg>
         <span id="toastText">Message sent successfully!</span>
       </div>
       {/* Main JavaScript File */}
     </div>
-    
+
   );
 }

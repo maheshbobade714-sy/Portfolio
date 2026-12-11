@@ -28,7 +28,7 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   // Normalize URL
-  const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
+  const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   let pathname = parsedUrl.pathname;
 
   // Send contact inquiries through the configured SMTP account.
@@ -52,6 +52,11 @@ const server = http.createServer((req, res) => {
 
       try {
         const data = JSON.parse(body);
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, message: 'Invalid JSON request payload.' }));
+          return;
+        }
         const { name, email, projectType, budget, message } = data;
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

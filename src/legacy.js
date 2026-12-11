@@ -29,18 +29,20 @@ export function initializePortfolio() {
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
       applyTheme(newTheme);
       showToast(`Switched to ${newTheme === 'dark' ? 'Dark' : 'Light'} Mode`);
-    });
+    }, { signal });
   }
 
   function applyTheme(theme) {
     htmlRoot.setAttribute('data-theme', theme);
     localStorage.setItem('mb_theme', theme);
-    if (theme === 'dark') {
-      moonIcon.style.display = 'block';
-      sunIcon.style.display = 'none';
-    } else {
-      moonIcon.style.display = 'none';
-      sunIcon.style.display = 'block';
+    if (moonIcon && sunIcon) {
+      if (theme === 'dark') {
+        moonIcon.style.display = 'block';
+        sunIcon.style.display = 'none';
+      } else {
+        moonIcon.style.display = 'none';
+        sunIcon.style.display = 'block';
+      }
     }
   }
 
@@ -65,13 +67,13 @@ export function initializePortfolio() {
     paletteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       paletteDropdown.classList.toggle('show');
-    });
+    }, { signal });
 
     document.addEventListener('click', (e) => {
       if (!paletteDropdown.contains(e.target) && !paletteBtn.contains(e.target)) {
         paletteDropdown.classList.remove('show');
       }
-    });
+    }, { signal });
   }
 
   swatchBtns.forEach(btn => {
@@ -79,7 +81,7 @@ export function initializePortfolio() {
       const chosen = btn.getAttribute('data-palette') || 'emerald';
       applyPalette(chosen, true);
       if (paletteDropdown) paletteDropdown.classList.remove('show');
-    });
+    }, { signal });
   });
 
   function applyPalette(palette, notify = true) {
@@ -134,7 +136,7 @@ export function initializePortfolio() {
       }
     }
 
-    // Scrollspy active link detection
+    // Scrollspy active link detection (only override when hash-based nav links match)
     let currentId = '';
     sections.forEach(section => {
       const sectionTop = section.offsetTop - 120;
@@ -145,20 +147,20 @@ export function initializePortfolio() {
     });
 
     if (currentId) {
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${currentId}`) {
-          link.classList.add('active');
-        }
-      });
+      const hasHashMatch = Array.from(navLinks).some(link => link.getAttribute('href') === `#${currentId}`);
+      if (hasHashMatch) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      }
     }
-  }, { passive: true });
+  }, { passive: true, signal });
 
   // Back to top click handler
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    }, { signal });
   }
 
   // ---------- 3. MOBILE MENU DRAWER ----------
@@ -169,23 +171,23 @@ export function initializePortfolio() {
   const mobileLinks = document.querySelectorAll('.mobile-link');
 
   function openMobileMenu() {
-    mobileDrawer.classList.add('open');
-    drawerBackdrop.classList.add('active');
+    if (mobileDrawer) mobileDrawer.classList.add('open');
+    if (drawerBackdrop) drawerBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
 
   function closeMobileMenu() {
-    mobileDrawer.classList.remove('open');
-    drawerBackdrop.classList.remove('active');
+    if (mobileDrawer) mobileDrawer.classList.remove('open');
+    if (drawerBackdrop) drawerBackdrop.classList.remove('active');
     document.body.style.overflow = '';
   }
 
-  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
-  if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeMobileMenu);
-  if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeMobileMenu);
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu, { signal });
+  if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeMobileMenu, { signal });
+  if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeMobileMenu, { signal });
 
   mobileLinks.forEach(link => {
-    link.addEventListener('click', closeMobileMenu);
+    link.addEventListener('click', closeMobileMenu, { signal });
   });
 
   // ---------- 4. PROJECT CATEGORY FILTERING ----------
@@ -369,6 +371,7 @@ export function initializePortfolio() {
 
   faqItems.forEach(item => {
     const header = item.querySelector('.faq-header');
+    if (!header) return;
     header.addEventListener('click', () => {
       const wasActive = item.classList.contains('active');
 
@@ -379,7 +382,7 @@ export function initializePortfolio() {
       if (!wasActive) {
         item.classList.add('active');
       }
-    });
+    }, { signal });
   });
 
   // ---------- 7. CONTACT FORM SUBMISSION ----------
@@ -442,37 +445,40 @@ export function initializePortfolio() {
       } else {
         showFormMessage('Your browser blocked the WhatsApp window. Please allow pop-ups and try again.', 'error');
       }
-    });
+    }, { signal });
 
     const emailInquiryBtn = document.getElementById('emailInquiryBtn');
-    emailInquiryBtn.addEventListener('click', async () => {
-      const details = getInquiryDetails();
-      if (!details) return;
+    if (emailInquiryBtn) {
+      emailInquiryBtn.addEventListener('click', async () => {
+        const details = getInquiryDetails();
+        if (!details) return;
 
-      emailInquiryBtn.disabled = true;
-      emailInquiryBtn.textContent = 'Sending Inquiry...';
-      try {
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(details)
-        });
-        const result = await response.json();
+        emailInquiryBtn.disabled = true;
+        emailInquiryBtn.textContent = 'Sending Inquiry...';
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(details)
+          });
+          const contentType = response.headers.get('content-type') || '';
+          const result = contentType.includes('application/json') ? await response.json() : {};
 
-        if (!response.ok) {
-          throw new Error(result.message || 'Unable to send your inquiry.');
+          if (!response.ok) {
+            throw new Error(result.message || 'Email service is unavailable right now. Please use WhatsApp or direct email.');
+          }
+
+          showFormMessage('Your inquiry was sent by email. Mahesh will get back to you soon.', 'success');
+          showToast('Inquiry sent by email.');
+          contactForm.reset();
+        } catch (err) {
+          showFormMessage(err.message || 'Unable to send your inquiry. Please try again or use WhatsApp.', 'error');
+        } finally {
+          emailInquiryBtn.disabled = false;
+          emailInquiryBtn.textContent = 'Send Inquiry by Email';
         }
-
-        showFormMessage('Your inquiry was sent by email. Mahesh will get back to you soon.', 'success');
-        showToast('Inquiry sent by email.');
-        contactForm.reset();
-      } catch (err) {
-        showFormMessage(err.message || 'Unable to send your inquiry. Please try again or use WhatsApp.', 'error');
-      } finally {
-        emailInquiryBtn.disabled = false;
-        emailInquiryBtn.textContent = 'Send Inquiry by Email';
-      }
-    });
+      }, { signal });
+    }
   }
 
   function showFormMessage(text, type) {
@@ -512,12 +518,13 @@ export function initializePortfolio() {
       const rotateY = ((x - centerX) / centerX) * 10;
 
       heroCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-    });
+    }, { signal });
 
     heroCard.addEventListener('mouseleave', () => {
       heroCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    });
+    }, { signal });
   }
 
   console.log('🌟 Mahesh Bobade Portfolio initialized smoothly.');
+  return () => controller.abort();
 }
