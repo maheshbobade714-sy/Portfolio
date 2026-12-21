@@ -75,11 +75,11 @@ export default function App() {
               <div className="palette-dropdown" id="paletteDropdown">
                 <div className="palette-title">Choose Accent Theme</div>
                 <div className="palette-swatches-grid">
-                  <button className="swatch-btn swatch-emerald active" data-palette="emerald" title="Midnight Blue (Dark) / Emerald (Light) - Default" />
-                  <button className="swatch-btn swatch-sunset" data-palette="sunset" title="Sunset Gold & Amber" />
-                  <button className="swatch-btn swatch-violet" data-palette="violet" title="Electric Violet & Fuchsia" />
+                  <button className="swatch-btn swatch-burgundy active" data-palette="burgundy" title="Burgundy & Rose Gold - Default" />
+                  <button className="swatch-btn swatch-sunset" data-palette="sunset" title="Champagne Gold & Amber" />
+                  <button className="swatch-btn swatch-violet" data-palette="violet" title="Plum Violet & Rose" />
                   <button className="swatch-btn swatch-sapphire" data-palette="sapphire" title="Royal Sapphire & Ice Blue" />
-                  <button className="swatch-btn swatch-crimson" data-palette="crimson" title="Cyber Crimson Red" />
+                  <button className="swatch-btn swatch-emerald" data-palette="emerald" title="Midnight Emerald" />
                 </div>
               </div>
             </div>
@@ -130,11 +130,11 @@ export default function App() {
         <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-secondary)', marginBottom: 10 }}>Select Color Theme</div>
           <div className="palette-swatches-grid" style={{ display: 'flex', gap: 10 }}>
-            <button className="swatch-btn swatch-emerald active" data-palette="emerald" title="Midnight Blue (Dark) / Emerald (Light)" />
-            <button className="swatch-btn swatch-sunset" data-palette="sunset" title="Sunset Gold & Amber" />
-            <button className="swatch-btn swatch-violet" data-palette="violet" title="Electric Violet & Fuchsia" />
+            <button className="swatch-btn swatch-burgundy active" data-palette="burgundy" title="Burgundy & Rose Gold - Default" />
+            <button className="swatch-btn swatch-sunset" data-palette="sunset" title="Champagne Gold & Amber" />
+            <button className="swatch-btn swatch-violet" data-palette="violet" title="Plum Violet & Rose" />
             <button className="swatch-btn swatch-sapphire" data-palette="sapphire" title="Royal Sapphire & Ice Blue" />
-            <button className="swatch-btn swatch-crimson" data-palette="crimson" title="Cyber Crimson Red" />
+            <button className="swatch-btn swatch-emerald" data-palette="emerald" title="Midnight Emerald" />
           </div>
         </div>
         <div style={{ marginTop: 'auto', paddingTop: 24 }}>
@@ -213,13 +213,13 @@ export default function App() {
               <div className="orbit-ring-outer" />
               <div className="orbit-ring-inner" />
               <div className="hero-image-card">
-                <img id="heroImg" src="/assets/hero-emerald.jpg" alt="Developer Ecosystem Hologram - Mahesh Bobade Full Stack Architecture" width={520} height={390} loading="eager" />
+                <img id="heroImg" src="/assets/hero-3d.jpg" alt="Developer Ecosystem Hologram - Mahesh Bobade Full Stack Architecture" width={520} height={390} loading="eager" />
               </div>
               <div className="floating-tech-badge">
                 <div className="badge-icon-box">⚡</div>
                 <div className="badge-info">
                   <span className="badge-title">Full-Stack Architect</span>
-                  <span className="badge-sub">Villas &amp; Web Platforms</span>
+                  <span className="badge-sub">APIs &amp; Web Platforms</span>
                 </div>
               </div>
             </div>
@@ -836,7 +836,7 @@ export default function App() {
                     <div>
                       <div className="channel-label">WhatsApp Instant Chat</div>
                       <div className="channel-val">
-                        <a href="https://wa.me/917972540923?text=Hi%20Mahesh%2C%20I%20checked%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project!" target="_blank" rel="noopener noreferrer" style={{ color: '#25d366' }}>+91 79725 40923 (Click to Chat)</a>
+                        <a href="https://wa.me/917972540923?text=Hi%20Mahesh%2C%20I%20checked%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project!" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-cyan)' }}>+91 79725 40923 (Click to Chat)</a>
                       </div>
                     </div>
                   </div>
@@ -869,7 +869,7 @@ export default function App() {
                     </div>
                     <div>
                       <div className="channel-label">Availability Status</div>
-                      <div className="channel-val" style={{ color: '#34d399' }}>Available for freelance &amp; full-time contracts</div>
+                      <div className="channel-val" style={{ color: 'var(--accent-cyan)' }}>Available for freelance &amp; full-time contracts</div>
                     </div>
                   </div>
                 </div>
@@ -977,7 +977,7 @@ export default function App() {
                 Need a reliable software engineer for your next web platform?
               </p>
               <a href="https://wa.me/917972540923" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#25d366' }} />
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-cyan)' }} />
                 <span>WhatsApp: +91 79725 40923</span>
               </a>
             </div>

@@ -19,8 +19,8 @@ export function initializePortfolio() {
   const sunIcon = document.getElementById('sunIcon');
   const htmlRoot = document.documentElement;
 
-  // Retrieve saved preference or default to the white light theme
-  const savedTheme = localStorage.getItem('mb_theme') || 'light';
+  // Retrieve saved preference or default to the Dark Burgundy + Rose Gold theme
+  const savedTheme = localStorage.getItem('mb_theme_v3') || 'dark';
   applyTheme(savedTheme);
 
   if (themeToggleBtn) {
@@ -34,7 +34,7 @@ export function initializePortfolio() {
 
   function applyTheme(theme) {
     htmlRoot.setAttribute('data-theme', theme);
-    localStorage.setItem('mb_theme', theme);
+    localStorage.setItem('mb_theme_v3', theme);
     if (moonIcon && sunIcon) {
       if (theme === 'dark') {
         moonIcon.style.display = 'block';
@@ -53,14 +53,14 @@ export function initializePortfolio() {
   const heroImg = document.getElementById('heroImg');
 
   const paletteNames = {
-    emerald: 'Midnight Blue (Dark) / Emerald (Light) - Default',
-    sunset: 'Sunset Gold & Amber',
-    violet: 'Electric Violet & Fuchsia',
+    burgundy: 'Burgundy & Rose Gold - Default',
+    sunset: 'Champagne Gold & Amber',
+    violet: 'Plum Violet & Rose',
     sapphire: 'Royal Sapphire & Ice Blue',
-    crimson: 'Cyber Crimson Red'
+    emerald: 'Midnight Emerald'
   };
 
-  const savedPalette = localStorage.getItem('mb_palette') || 'emerald';
+  const savedPalette = localStorage.getItem('mb_palette_v3') || 'burgundy';
   applyPalette(savedPalette, false);
 
   if (paletteBtn && paletteDropdown) {
@@ -78,7 +78,7 @@ export function initializePortfolio() {
 
   swatchBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const chosen = btn.getAttribute('data-palette') || 'emerald';
+      const chosen = btn.getAttribute('data-palette') || 'burgundy';
       applyPalette(chosen, true);
       if (paletteDropdown) paletteDropdown.classList.remove('show');
     }, { signal });
@@ -86,7 +86,7 @@ export function initializePortfolio() {
 
   function applyPalette(palette, notify = true) {
     htmlRoot.setAttribute('data-palette', palette);
-    localStorage.setItem('mb_palette', palette);
+    localStorage.setItem('mb_palette_v3', palette);
 
     swatchBtns.forEach(btn => {
       if (btn.getAttribute('data-palette') === palette) {
